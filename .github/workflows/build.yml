@@ -17,11 +17,15 @@ jobs:
 
       - name: Download AutoHotkey v2 and Ahk2Exe
         shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Official GitHub releases (autohotkey.com blocks CI runners).
         run: |
-          Invoke-WebRequest https://www.autohotkey.com/download/ahk-v2.zip -OutFile ahk.zip
+          gh release download v2.0.33 -R AutoHotkey/AutoHotkey -p "AutoHotkey_2.0.33.zip" -O ahk.zip
           Expand-Archive ahk.zip -DestinationPath tools\ahk
-          Invoke-WebRequest https://github.com/AutoHotkey/Ahk2Exe/releases/download/Ahk2Exe1.1.37.02a2/Ahk2Exe1.1.37.02a2.zip -OutFile ahk2exe.zip
+          gh release download Ahk2Exe1.1.37.02a2 -R AutoHotkey/Ahk2Exe -p "*.zip" -O ahk2exe.zip
           Expand-Archive ahk2exe.zip -DestinationPath tools\ahk2exe
+          Get-ChildItem tools -Recurse -Filter *.exe | Select-Object FullName
 
       - name: Compile
         shell: pwsh
