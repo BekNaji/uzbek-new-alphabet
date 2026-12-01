@@ -31,12 +31,38 @@ for entry in LetterKeys {
 
 A_IconTip := AppName " — Ctrl+Alt+O → ö"
 if (A_ScriptFullPath = InstalledExe) {
-    A_TrayMenu.Insert("1&", "O'chirib tashlash (Uninstall)", Uninstall)
-    A_TrayMenu.Insert("2&")
+    A_TrayMenu.Insert("1&", "Tugmalar ro'yxati", (*) => ShowRunningInfo())
+    A_TrayMenu.Insert("2&", "O'chirib tashlash (Uninstall)", Uninstall)
+    A_TrayMenu.Insert("3&")
+    A_TrayMenu.Default := "Tugmalar ro'yxati"
+
+    ; Stay silent when started with Windows; otherwise show that the app is running.
+    isAutostart := false
+    for arg in A_Args {
+        if (arg = "/autostart")
+            isAutostart := true
+    }
+    if !isAutostart
+        ShowRunningInfo()
 }
-for arg in A_Args {
-    if (arg = "/installed")
-        TrayTip("Dastur ishlayapti. Chap Ctrl + chap Alt + O → ö", AppName)
+
+ShowRunningInfo() {
+    global InfoGui
+    try InfoGui.Destroy()
+    InfoGui := Gui("-MaximizeBox -MinimizeBox +AlwaysOnTop", AppName)
+    InfoGui.SetFont("s12 bold", "Segoe UI")
+    InfoGui.AddText("x20 y15 w400", "✔  Dastur ishlayapti")
+    InfoGui.SetFont("s10 norm")
+    InfoGui.AddText("x20 y+10 w400", "Endi istalgan oynada yozishingiz mumkin:")
+    InfoGui.SetFont("s10 bold")
+    InfoGui.AddText("x20 y+8 w400", "Chap Ctrl + chap Alt + O / C / S / G / U / I   →   ö ç ş ğ ü ı")
+    InfoGui.AddText("x20 y+4 w400", "Chap Ctrl + chap Alt + chap Shift + harf   →   Ö Ç Ş Ğ Ü İ")
+    InfoGui.SetFont("s10 norm")
+    InfoGui.AddText("x20 y+12 w400", "Dastur fonda ishlaydi: pastki o'ng burchakdagi H belgisi (ko'rinmasa, ^ tugmasini bosing). Kompyuter yoqilganda o'zi ishga tushadi.")
+    okBtn := InfoGui.AddButton("x20 y+16 w150 h30 Default", "OK")
+    okBtn.OnEvent("Click", (*) => InfoGui.Destroy())
+    InfoGui.OnEvent("Close", (*) => InfoGui.Destroy())
+    InfoGui.Show("w440")
 }
 
 SendLetter(char, *) {
@@ -119,7 +145,7 @@ RunInstall(*) {
         ["Oldingi versiya to'xtatilmoqda...",         StopInstalledCopy],
         ["Papka yaratilmoqda...",                     () => DirCreate(InstallDir)],
         ["Dastur fayllari nusxalanmoqda...",          () => FileCopy(A_ScriptFullPath, InstalledExe, 1)],
-        ["Avtomatik ishga tushirish sozlanmoqda...",  () => FileCreateShortcut(InstalledExe, StartupLink, InstallDir)]
+        ["Avtomatik ishga tushirish sozlanmoqda...",  () => FileCreateShortcut(InstalledExe, StartupLink, InstallDir, "/autostart")]
     ]
 
     for i, step in steps {
