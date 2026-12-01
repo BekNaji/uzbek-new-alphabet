@@ -38,13 +38,25 @@ jobs:
           if (-not (Test-Path dist\uzbek-new-alphabet.exe)) { throw "Ahk2Exe produced no exe (exit $($p.ExitCode))" }
           Get-Item dist\uzbek-new-alphabet.exe | Format-List Name, Length
 
+      - name: Build installer (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
+          $ver = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME.TrimStart("v") } else { "0.0.0" }
+          & $iscc "/DAppVersion=$ver" installer\setup.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed ($LASTEXITCODE)" }
+          Get-Item dist\uzbek-new-alphabet-setup.exe | Format-List Name, Length
+
       - uses: actions/upload-artifact@v4
         with:
           name: uzbek-new-alphabet
-          path: dist/uzbek-new-alphabet.exe
+          path: dist/*.exe
 
       - name: Publish release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: dist/uzbek-new-alphabet.exe
+          files: |
+            dist/uzbek-new-alphabet-setup.exe
+            dist/uzbek-new-alphabet.exe
