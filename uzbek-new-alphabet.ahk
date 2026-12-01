@@ -97,23 +97,27 @@ RunInstall() {
 
     status.Text := "Tayyor!"
     Sleep(400)
-    p.Destroy()
-    ShowFinished()
+    ShowFinished(p)
 }
 
-ShowFinished() {
-    f := Gui("-MaximizeBox -MinimizeBox", AppName " — o'rnatildi")
+ShowFinished(progressGui) {
+    global FinishedGui
+    FinishedGui := f := Gui("-MaximizeBox -MinimizeBox", AppName " — o'rnatish tugadi")
     f.SetFont("s11 bold", "Segoe UI")
-    f.AddText("w400", "✔  Dastur muvaffaqiyatli o'rnatildi!")
+    f.AddText("w400", "✔  O'rnatish tugadi!")
     f.SetFont("s10 norm")
-    f.AddText("w400 y+10", "Windows yoqilganda dastur avtomatik ishga tushadi. Hozir ishlatish uchun «Ishga tushirish» tugmasini bosing.")
+    f.AddText("w400 y+10", "Windows yoqilganda dastur avtomatik ishga tushadi. Hozir ishlatish uchun «Ochish» tugmasini bosing.")
     f.AddText("w400 y+10", "O'chirish uchun: pastki o'ng burchakdagi H belgisini o'ng tugma bilan bosing → O'chirib tashlash.")
-    launch := f.AddButton("w150 y+16 Default", "Ishga tushirish")
+    launch := f.AddButton("w150 y+16 Default", "Ochish")
     close  := f.AddButton("w150 x+10", "Yopish")
     launch.OnEvent("Click", LaunchAndExit)
     close.OnEvent("Click", (*) => ExitApp())
     f.OnEvent("Close", (*) => ExitApp())
+    ; Show and activate this window before closing the progress window, otherwise Windows
+    ; hands focus to another app and this window opens behind it.
     f.Show()
+    WinActivate(f.Hwnd)
+    progressGui.Destroy()
 }
 
 LaunchAndExit(*) {
