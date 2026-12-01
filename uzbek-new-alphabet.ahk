@@ -1,4 +1,4 @@
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 #SingleInstance Force
 
 AppName      := "Uzbek New Alphabet"
@@ -74,8 +74,7 @@ RunInstall() {
         ["Oldingi versiya to'xtatilmoqda...",         StopInstalledCopy],
         ["Papka yaratilmoqda...",                     () => DirCreate(InstallDir)],
         ["Dastur fayllari nusxalanmoqda...",          () => FileCopy(A_ScriptFullPath, InstalledExe, 1)],
-        ["Avtomatik ishga tushirish sozlanmoqda...",  () => FileCreateShortcut(InstalledExe, StartupLink, InstallDir)],
-        ["Dastur ishga tushirilmoqda...",             () => Run('"' InstalledExe '" /installed', InstallDir)]
+        ["Avtomatik ishga tushirish sozlanmoqda...",  () => FileCreateShortcut(InstalledExe, StartupLink, InstallDir)]
     ]
 
     for i, step in steps {
@@ -99,7 +98,26 @@ RunInstall() {
     status.Text := "Tayyor!"
     Sleep(400)
     p.Destroy()
-    MsgBox("O'rnatish tugadi!`n`nDastur ishlab turibdi (pastki o'ng burchakda H belgisi).`nO'chirish uchun: H belgisini o'ng tugma bilan bosing → O'chirib tashlash.", AppName, "Iconi")
+    ShowFinished()
+}
+
+ShowFinished() {
+    f := Gui("-MaximizeBox -MinimizeBox", AppName " — o'rnatildi")
+    f.SetFont("s11 bold", "Segoe UI")
+    f.AddText("w400", "✔  Dastur muvaffaqiyatli o'rnatildi!")
+    f.SetFont("s10 norm")
+    f.AddText("w400 y+10", "Windows yoqilganda dastur avtomatik ishga tushadi. Hozir ishlatish uchun «Ishga tushirish» tugmasini bosing.")
+    f.AddText("w400 y+10", "O'chirish uchun: pastki o'ng burchakdagi H belgisini o'ng tugma bilan bosing → O'chirib tashlash.")
+    launch := f.AddButton("w150 y+16 Default", "Ishga tushirish")
+    close  := f.AddButton("w150 x+10", "Yopish")
+    launch.OnEvent("Click", LaunchAndExit)
+    close.OnEvent("Click", (*) => ExitApp())
+    f.OnEvent("Close", (*) => ExitApp())
+    f.Show()
+}
+
+LaunchAndExit(*) {
+    Run('"' InstalledExe '" /installed', InstallDir)
     ExitApp()
 }
 

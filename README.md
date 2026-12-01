@@ -20,7 +20,8 @@ Ingliz va rus klaviaturasida bir xil ishlaydi.
 ### 1-usul: o'rnatuvchi .exe (eng oson)
 1. [Releases](../../releases/latest) sahifasidan `uzbek-new-alphabet.exe` faylini yuklab oling.
 2. Uni ikki marta bosing va **"Ha, o'rnatilsin"** tugmasini bosing.
-3. Dastur `%LOCALAPPDATA%\uzbek-new-alphabet` papkasiga o'rnatiladi, Windows yoqilganda avtomatik ishga tushadi va darhol ishlay boshlaydi. Tray'da (ekranning pastki o'ng burchagida) **H** belgisi paydo bo'ladi.
+3. Dastur `%LOCALAPPDATA%\uzbek-new-alphabet` papkasiga o'rnatiladi va Windows yoqilganda avtomatik ishga tushadi.
+4. Oxirgi oynada **"Ishga tushirish"** tugmasini bosing. Tray'da (ekranning pastki o'ng burchagida) **H** belgisi paydo bo'ladi.
 
 Yuklab olingan faylni keyin o'chirib tashlashingiz mumkin. Yangi versiyani o'rnatish uchun ham shunchaki yangi .exe'ni ishga tushiring.
 
