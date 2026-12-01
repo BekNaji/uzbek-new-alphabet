@@ -25,8 +25,6 @@ Ingliz va rus klaviaturasida bir xil ishlaydi.
 
 Yuklab olingan faylni keyin o'chirib tashlashingiz mumkin. Yangi versiyani o'rnatish uchun ham shunchaki yangi .exe'ni ishga tushiring.
 
-**O'chirish:** tray'dagi **H** belgisini o'ng tugma bilan bosing → **O'chirib tashlash (Uninstall)**.
-
 Windows SmartScreen "Windows protected your PC" deb ogohlantirsa: **More info → Run anyway** bosing. Fayl raqamli imzosiz bo'lgani uchun shunday chiqadi. .exe fayl shu repodagi kod asosida GitHub Actions'da avtomatik yasaladi.
 
 ### 2-usul: .ahk skript
@@ -35,8 +33,33 @@ Windows SmartScreen "Windows protected your PC" deb ogohlantirsa: **More info �
 
 .ahk skriptni avtomatik ishga tushirish uchun: **Win + R** → `shell:startup` → shu papkada skriptga yorliq (shortcut) yarating.
 
-### To'xtatish
-Tray'dagi **H** belgisini o'ng tugma bilan bosing → **Exit** (vaqtincha o'chirish uchun **Suspend Hotkeys**).
+## Vaqtincha to'xtatish
+Tray'dagi **H** belgisini o'ng tugma bilan bosing:
+- **Suspend Hotkeys** — tugmalar vaqtincha o'chadi, qayta bossangiz yana yoqiladi.
+- **Exit** — dastur yopiladi. Keyingi safar Windows yoqilganda yana o'zi ishga tushadi.
+
+## O'chirish (Uninstall)
+
+### Oddiy usul
+1. Ekranning pastki o'ng burchagidagi **H** belgisini toping (ko'rinmasa, **^** tugmasini bosing).
+2. Uni o'ng tugma bilan bosing → **O'chirib tashlash (Uninstall)**.
+3. **Yes** ni bosing.
+
+Dastur yopiladi, avtomatik ishga tushish o'chiriladi va `%LOCALAPPDATA%\uzbek-new-alphabet` papkasi o'chiriladi. Kompyuterda hech narsa qolmaydi.
+
+### Qo'lda o'chirish (H belgisi bo'lmasa)
+1. **Ctrl + Shift + Esc** bilan Task Manager'ni oching, `uzbek-new-alphabet.exe` ni toping → **End task**.
+2. **Win + R** → `%LOCALAPPDATA%` → Enter. Ochilgan papkadagi `uzbek-new-alphabet` papkasini o'chiring.
+3. **Win + R** → `shell:startup` → Enter. Ochilgan papkadagi `uzbek-new-alphabet` yorlig'ini o'chiring.
+
+Yoki PowerShell'da bitta buyruq bilan:
+
+```powershell
+Stop-Process -Name uzbek-new-alphabet -ErrorAction SilentlyContinue; Remove-Item "$env:LOCALAPPDATA\uzbek-new-alphabet" -Recurse -Force; Remove-Item "$([Environment]::GetFolderPath('Startup'))\uzbek-new-alphabet.lnk" -Force
+```
+
+### .ahk skriptni o'chirish
+Tray'dagi **H** → **Exit**, keyin `shell:startup` papkasidagi yorliqni (agar yaratgan bo'lsangiz) va `.ahk` faylni o'chiring.
 
 ---
 
@@ -45,6 +68,8 @@ Tray'dagi **H** belgisini o'ng tugma bilan bosing → **Exit** (vaqtincha o'chir
 **Keys:** Left Ctrl + Left Alt + O/C/S/G/U/I → ö ç ş ğ ü ı. Add Left Shift for Ö Ç Ş Ğ Ü İ. Works with any keyboard layout active.
 
 **Install:** download `uzbek-new-alphabet.exe` from [Releases](../../releases/latest), run it and click *Ha, o'rnatilsin* (Yes, install). It installs to `%LOCALAPPDATA%\uzbek-new-alphabet`, starts with Windows, and can be removed from its tray menu. SmartScreen: *More info → Run anyway* (the exe is unsigned and built by GitHub Actions from this repo). Alternatively install [AutoHotkey v2](https://www.autohotkey.com) and run `uzbek-new-alphabet.ahk`.
+
+**Uninstall:** right-click the **H** tray icon → *O'chirib tashlash (Uninstall)* → *Yes*. This stops the app and removes its folder and Startup shortcut. Manual alternative: end `uzbek-new-alphabet.exe` in Task Manager, then delete `%LOCALAPPDATA%\uzbek-new-alphabet` and the `uzbek-new-alphabet` shortcut in `shell:startup` (or run the PowerShell command above).
 
 ## License
 
